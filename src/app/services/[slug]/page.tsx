@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { T } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { services } from "@/components/home/content";
@@ -46,8 +47,11 @@ export default async function ServicePage({
         eyebrow={service.title}
         title={
           <>
-            {detail.heroTitle}{" "}
-            <span className="text-brand-600">{detail.heroHighlight}</span>.
+            <T>{detail.heroTitle}</T>{" "}
+            <span className="text-brand-600">
+              <T>{detail.heroHighlight}</T>
+            </span>
+            .
           </>
         }
         text={detail.heroText}
@@ -60,7 +64,7 @@ export default async function ServicePage({
       <Offerings items={detail.tools} />
       <CustomerStories items={detail.stories} />
       <ServiceFaq items={detail.faqs} />
-      <ServiceCta service={service.title} />
+      <ServiceCta />
     </>
   );
 }

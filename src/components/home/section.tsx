@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { T } from "@/lib/i18n";
 
 export function Section({
   id,
@@ -30,14 +31,16 @@ export function Section({
         <div className="mx-auto max-w-2xl text-center">
           {eyebrow && (
             <p className="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-300">
-              {eyebrow}
+              <T>{eyebrow}</T>
             </p>
           )}
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            {title}
+            <T>{title}</T>
           </h2>
           {description && (
-            <p className="mt-4 text-lg text-muted-foreground">{description}</p>
+            <p className="mt-4 text-lg text-muted-foreground">
+              <T>{description}</T>
+            </p>
           )}
         </div>
         <div className="mt-14">{children}</div>

@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/home/faq";
 import { Section } from "@/components/home/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { T } from "@/lib/i18n";
 import type { ServiceDetail } from "./data";
 
 // Placeholder customer logos (brand marks from Simple Icons). Replace with
@@ -23,9 +24,11 @@ export function CustomerLogos({ sub }: { sub: string }) {
     <section className="border-y border-slate-200 bg-white py-14">
       <div className="mx-auto max-w-6xl px-6 text-center">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Trusted by teams that ship
+          <T>Trusted by teams that ship</T>
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">{sub}</p>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+          <T>{sub}</T>
+        </p>
         <ul className="mt-10 grid grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {logos.map((l) => (
             <li key={l.name}>
@@ -62,8 +65,12 @@ export function Benefits({ items }: { items: ServiceDetail["benefits"] }) {
               <Check className="size-5" />
             </span>
             <div>
-              <h3 className="text-lg font-semibold">{b.title}</h3>
-              <p className="mt-1 text-muted-foreground">{b.text}</p>
+              <h3 className="text-lg font-semibold">
+                <T>{b.title}</T>
+              </h3>
+              <p className="mt-1 text-muted-foreground">
+                <T>{b.text}</T>
+              </p>
             </div>
           </div>
         ))}
@@ -96,8 +103,12 @@ export function Offerings({ items }: { items: ServiceDetail["tools"] }) {
               />
             </div>
             <div className="p-5">
-              <h3 className="font-semibold">{t.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
+              <h3 className="font-semibold">
+                <T>{t.title}</T>
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                <T>{t.text}</T>
+              </p>
             </div>
           </article>
         ))}
@@ -110,13 +121,7 @@ export function ServiceFaq({ items }: { items: ServiceDetail["faqs"] }) {
   return <FaqSection items={items} title="Questions about this service" />;
 }
 
-export function ServiceCta({
-  service,
-  title,
-}: {
-  service?: string;
-  title?: string;
-}) {
+export function ServiceCta({ title }: { title?: string }) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-900 py-24 text-center text-white">
       {/* Background design: soft grid, glow and concentric rings */}
@@ -142,11 +147,12 @@ export function ServiceCta({
       </svg>
       <div className="mx-auto max-w-3xl px-6">
         <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-          {title ?? `Ready to talk about ${(service ?? "your project").toLowerCase()}?`}
+          <T>{title ?? "Ready to talk about your project?"}</T>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100/85">
-          Book a free conversation with one of our consultants. You will leave
-          with honest advice and a clear next step, with no obligation.
+          <T>
+            Book a free conversation with one of our consultants. You will leave with honest advice and a clear next step, with no obligation.
+          </T>
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
@@ -156,7 +162,7 @@ export function ServiceCta({
               "h-11 bg-white px-5 text-base text-brand-900 hover:bg-brand-100",
             )}
           >
-            Book an appointment <ArrowRight data-icon="inline-end" />
+            <T>Book an appointment</T> <ArrowRight data-icon="inline-end" />
           </Link>
           <Link
             href="/services"
@@ -165,7 +171,7 @@ export function ServiceCta({
               "h-11 border-white/40 bg-transparent px-5 text-base text-white hover:bg-white/10 hover:text-white",
             )}
           >
-            See other services
+            <T>See other services</T>
           </Link>
         </div>
       </div>

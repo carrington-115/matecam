@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Section } from "@/components/home/section";
 import { cn } from "@/lib/utils";
+import { T } from "@/lib/i18n";
 import type { ServiceDetail } from "./data";
 
 /**
@@ -49,7 +50,9 @@ export function UseCases({ items }: { items: ServiceDetail["uses"] }) {
                     >
                       {i + 1}
                     </span>
-                    <span className="text-lg font-semibold">{it.title}</span>
+                    <span className="text-lg font-semibold">
+                      <T>{it.title}</T>
+                    </span>
                   </span>
                   <span
                     className={cn(
@@ -60,7 +63,7 @@ export function UseCases({ items }: { items: ServiceDetail["uses"] }) {
                     )}
                   >
                     <span className="overflow-hidden pl-12 text-muted-foreground">
-                      {it.text}
+                      <T>{it.text}</T>
                     </span>
                   </span>
                   {isActive && (

@@ -1,3 +1,5 @@
+import { T } from "@/lib/i18n";
+
 export default function PageHeading({
   title,
   intro,
@@ -7,8 +9,12 @@ export default function PageHeading({
 }) {
   return (
     <div className="mb-10">
-      <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
-      {intro && <p className="mt-3 max-w-2xl text-lg opacity-75">{intro}</p>}
+      <h1 className="text-4xl font-bold tracking-tight">
+        <T>{title}</T>
+      </h1>
+      {intro && <p className="mt-3 max-w-2xl text-lg opacity-75">
+          <T>{intro}</T>
+        </p>}
     </div>
   );
 }

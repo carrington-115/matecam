@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/home/section";
 import { services } from "@/components/home/content";
 import { serviceDetails } from "@/components/services/data";
+import { T } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ServiceCta } from "@/components/services/sections";
 
@@ -41,17 +42,21 @@ export default function ServicesPage() {
                 />
               </div>
               <div className="p-6">
-                <h2 className="text-lg font-semibold">{s.title}</h2>
-                <p className="mt-2 text-muted-foreground">{s.pitch}</p>
+                <h2 className="text-lg font-semibold">
+                  <T>{s.title}</T>
+                </h2>
+                <p className="mt-2 text-muted-foreground">
+                  <T>{s.pitch}</T>
+                </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-700">
-                  Learn more <ArrowRight className="size-4" />
+                  <T>Learn more</T> <ArrowRight className="size-4" />
                 </span>
               </div>
             </Link>
           ))}
         </div>
       </Section>
-      <ServiceCta service="your next project" />
+      <ServiceCta />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Caveat } from "next/font/google";
 import { Compass, Handshake, Lightbulb, ShieldCheck } from "lucide-react";
+import { T } from "@/lib/i18n";
 import { FaqSection } from "@/components/home/faq";
 import { IconBox, Section } from "@/components/home/section";
 import { pageMetadata } from "@/lib/seo";
@@ -74,16 +75,19 @@ export default function AboutPage() {
       <section className="bg-white pt-16 sm:pt-24">
         <div className="mx-auto max-w-4xl px-6 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
           <p className="text-sm font-semibold tracking-widest text-brand-700 uppercase">
-            About Matecam
+            <T>About Matecam</T>
           </p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-            Great things are built by people who{" "}
-            <span className="text-brand-600">refuse to stand still</span>.
+            <T>Great things are built by people who</T>{" "}
+            <span className="text-brand-600">
+              <T>refuse to stand still</T>
+            </span>
+            .
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl">
-            We believe every ambitious idea deserves a partner who brings
-            courage, clarity and craft. Together, we turn what is possible into
-            what is real.
+            <T>
+              We believe every ambitious idea deserves a partner who brings courage, clarity and craft. Together, we turn what is possible into what is real.
+            </T>
           </p>
         </div>
         <div className="mx-auto mt-14 max-w-6xl px-6">
@@ -115,42 +119,48 @@ export default function AboutPage() {
             <span className="font-semibold tracking-widest text-brand-800 uppercase">
               Matecam
             </span>
-            <span>Technology consulting</span>
+            <span>
+              <T>Technology consulting</T>
+            </span>
           </header>
           <div className="mt-8 space-y-5 font-serif text-lg leading-8 text-slate-800">
-            <p>Dear friend,</p>
             <p>
-              I started Matecam with a simple frustration. Too many good ideas
-              never become good products, not because the ideas were weak, but
-              because the people building them did not truly listen.
+              <T>Dear friend,</T>
             </p>
             <p>
-              Technology should feel like a lever, not a maze. So we built a
-              firm where senior consultants sit beside you, speak plainly and
-              share the risk. We start with your goals, we tell you the truth
-              about what it will take, and we do not leave until the thing
-              works and your team can run it with confidence.
+              <T>
+                I started Matecam with a simple frustration. Too many good ideas never become good products, not because the ideas were weak, but because the people building them did not truly listen.
+              </T>
             </p>
             <p>
-              Whether you are a founder with a sketch on a napkin or a
-              government team modernising a public service, I promise you the
-              same thing: our full attention, and work we are proud to put our
-              name to.
+              <T>
+                Technology should feel like a lever, not a maze. So we built a firm where senior consultants sit beside you, speak plainly and share the risk. We start with your goals, we tell you the truth about what it will take, and we do not leave until the thing works and your team can run it with confidence.
+              </T>
             </p>
             <p>
-              Thank you for considering us. I would love to hear what you are
-              building.
+              <T>
+                Whether you are a founder with a sketch on a napkin or a government team modernising a public service, I promise you the same thing: our full attention, and work we are proud to put our name to.
+              </T>
+            </p>
+            <p>
+              <T>
+                Thank you for considering us. I would love to hear what you are building.
+              </T>
             </p>
           </div>
           <footer className="mt-10">
-            <p className="font-serif text-lg text-slate-700">With gratitude,</p>
+            <p className="font-serif text-lg text-slate-700">
+              <T>With gratitude,</T>
+            </p>
             <p
               className={`${signature.className} mt-2 text-5xl text-brand-800 -rotate-2`}
             >
               {founder.name}
             </p>
             <p className="mt-2 font-semibold text-slate-900">{founder.name}</p>
-            <p className="text-sm text-slate-500">{founder.role}</p>
+            <p className="text-sm text-slate-500">
+              <T>{founder.role}</T>
+            </p>
           </footer>
         </article>
       </Section>
@@ -168,16 +178,19 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
             <p className="text-sm font-semibold tracking-widest text-brand-300 uppercase">
-              Our mission
+              <T>Our mission</T>
             </p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-              To put the power of technology in the hands of{" "}
-              <span className="text-brand-300">everyone with a bold idea</span>.
+              <T>To put the power of technology in the hands of</T>{" "}
+              <span className="text-brand-300">
+                <T>everyone with a bold idea</T>
+              </span>
+              .
             </h2>
             <p className="mt-6 max-w-xl text-lg text-brand-100/80">
-              The best technology is the kind people barely notice because it
-              simply works. That is the standard we hold ourselves to, one
-              project and one partner at a time.
+              <T>
+                The best technology is the kind people barely notice because it simply works. That is the standard we hold ourselves to, one project and one partner at a time.
+              </T>
             </p>
           </div>
           <ol className="space-y-5">
@@ -190,8 +203,12 @@ export default function AboutPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold">{m.title}</h3>
-                  <p className="mt-1.5 text-brand-100/75">{m.text}</p>
+                  <h3 className="text-lg font-semibold">
+                    <T>{m.title}</T>
+                  </h3>
+                  <p className="mt-1.5 text-brand-100/75">
+                    <T>{m.text}</T>
+                  </p>
                 </div>
               </li>
             ))}
@@ -213,8 +230,12 @@ export default function AboutPage() {
               className="rounded-2xl border border-slate-200 bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-lg"
             >
               <IconBox icon={v.icon} />
-              <h3 className="mt-5 text-xl font-semibold">{v.title}</h3>
-              <p className="mt-2 text-muted-foreground">{v.text}</p>
+              <h3 className="mt-5 text-xl font-semibold">
+                <T>{v.title}</T>
+              </h3>
+              <p className="mt-2 text-muted-foreground">
+                <T>{v.text}</T>
+              </p>
             </div>
           ))}
         </div>

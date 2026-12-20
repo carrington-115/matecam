@@ -5,11 +5,13 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { Section } from "@/components/home/section";
 import { Button } from "@/components/ui/button";
+import { T, useT } from "@/lib/i18n";
 import type { ServiceDetail } from "./data";
 
 /** Horizontal, scroll-snapping story cards; each is ~70% of the row on desktop. */
 export function CustomerStories({ items }: { items: ServiceDetail["stories"] }) {
   const track = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   const scroll = (dir: 1 | -1) => {
     const el = track.current;
@@ -28,7 +30,7 @@ export function CustomerStories({ items }: { items: ServiceDetail["stories"] }) 
         <Button
           variant="outline"
           size="icon"
-          aria-label="Previous story"
+          aria-label={t("Previous story")}
           onClick={() => scroll(-1)}
         >
           <ChevronLeft />
@@ -36,7 +38,7 @@ export function CustomerStories({ items }: { items: ServiceDetail["stories"] }) 
         <Button
           variant="outline"
           size="icon"
-          aria-label="Next story"
+          aria-label={t("Next story")}
           onClick={() => scroll(1)}
         >
           <ChevronRight />
@@ -45,7 +47,7 @@ export function CustomerStories({ items }: { items: ServiceDetail["stories"] }) 
       <div
         ref={track}
         tabIndex={0}
-        aria-label="Customer stories"
+        aria-label={t("Customer stories")}
         className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:thin]"
       >
         {items.map((s) => (
@@ -68,10 +70,12 @@ export function CustomerStories({ items }: { items: ServiceDetail["stories"] }) 
                 {s.company}
               </p>
               <p className="mt-3 text-lg leading-relaxed text-slate-800">
-                {s.story}
+                <T>{s.story}</T>
               </p>
               <p className="mt-6 font-semibold">{s.name}</p>
-              <p className="text-sm text-muted-foreground">{s.role}</p>
+              <p className="text-sm text-muted-foreground">
+                <T>{s.role}</T>
+              </p>
             </div>
           </article>
         ))}

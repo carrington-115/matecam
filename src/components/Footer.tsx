@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { T } from "@/lib/i18n";
 import { Logo } from "./Header";
 import { footerColumns } from "./home/content";
 
@@ -14,19 +15,22 @@ export default function Footer() {
               <Logo className="h-16" />
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Technology consulting for businesses, governments and deep tech
-              innovators: web, mobile, desktop and machine learning.
+              <T>
+                Technology consulting for businesses, governments and deep tech innovators: web, mobile, desktop and machine learning.
+              </T>
             </p>
             <Link
               href="/contact"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline"
             >
-              <Mail className="size-4" /> Get in touch
+              <Mail className="size-4" /> <T>Get in touch</T>
             </Link>
           </div>
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-sm font-semibold">{col.title}</h3>
+              <h3 className="text-sm font-semibold">
+                <T>{col.title}</T>
+              </h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -34,7 +38,7 @@ export default function Footer() {
                       href={l.href}
                       className="text-muted-foreground hover:text-foreground"
                     >
-                      {l.label}
+                      <T>{l.label}</T>
                     </Link>
                   </li>
                 ))}
@@ -44,7 +48,7 @@ export default function Footer() {
         </div>
         <Separator className="my-10" />
         <p className="text-center text-sm text-muted-foreground">
-          © 2026 Matecam. All rights reserved.
+          <T>© 2026 Matecam. All rights reserved.</T>
         </p>
       </div>
     </footer>

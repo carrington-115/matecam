@@ -1,3 +1,4 @@
+import { T } from "@/lib/i18n";
 import { Section } from "@/components/home/section";
 import {
   Accordion,
@@ -31,10 +32,10 @@ export function FaqSection({
             className="border-b border-slate-200"
           >
             <AccordionTrigger className="items-center py-6 text-lg font-semibold">
-              {f.q}
+              <T>{f.q}</T>
             </AccordionTrigger>
             <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
-              {f.a}
+              <T>{f.a}</T>
             </AccordionContent>
           </AccordionItem>
         ))}

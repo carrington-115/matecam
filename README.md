@@ -14,6 +14,8 @@ using [shadcn/ui](https://ui.shadcn.com) components on Base UI.
 | `/services/[slug]` | One page per service: hero, customer logos, how teams use it, benefits, tools, customer stories, FAQ, CTA |
 | `/customers`, `/contact` | Starter pages, still to be filled in |
 
+All pages are available in English and French.
+
 The seven services are `web-design`, `web-applications`, `mobile-applications`,
 `desktop-applications`, `machine-learning-applications`,
 `machine-learning-and-data` and `cloud-infrastructure-and-automation`.
@@ -61,6 +63,21 @@ public/
 
 Photos are from [Unsplash](https://unsplash.com) and used under the
 [Unsplash License](https://unsplash.com/license).
+
+## Languages (English / French)
+
+English is the default. A language dropdown in the header switches the whole
+site to French, and the choice is remembered in the browser (localStorage).
+
+- Content is written in English in the code. Wrap text as `<T>English text</T>`
+  (or `useT()("English text")` in client code) and add the French in
+  `src/lib/fr.ts` (site and home content) or `src/lib/fr-services.ts` (service
+  pages), keyed by the exact English text. Anything without a French entry
+  falls back to English.
+- After adding or changing text, run `node scripts/i18n-check.cjs` to list
+  missing or misspelled translations.
+- Not translated yet: image alt text, page titles and link-preview text
+  (these stay in English).
 
 ## Link previews (Open Graph)
 
