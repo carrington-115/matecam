@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { services } from "@/components/home/content";
 import { serviceDetails } from "@/components/services/data";
@@ -23,7 +24,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
-  return { title: service.title, description: service.pitch };
+  return pageMetadata({
+    title: service.title,
+    description: service.pitch,
+    path: `/services/${slug}`,
+    og: slug,
+  });
 }
 
 export default async function ServicePage({

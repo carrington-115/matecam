@@ -5,9 +5,16 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/home/section";
 import { services } from "@/components/home/content";
 import { serviceDetails } from "@/components/services/data";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceCta } from "@/components/services/sections";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = pageMetadata({
+  title: "Services",
+  description:
+    "Web design, web and mobile apps, desktop software, machine learning, data and cloud services from Matecam.",
+  path: "/services",
+  og: "services",
+});
 
 export default function ServicesPage() {
   return (

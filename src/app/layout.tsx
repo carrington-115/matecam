@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { siteName, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +15,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Matecam is a technology consulting firm helping businesses, governments and innovators design, build and scale web, mobile, desktop, AI and cloud products.";
+
 export const metadata: Metadata = {
-  title: { default: "Matecam", template: "%s | Matecam" },
-  description: "Matecam company website.",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s | ${siteName}` },
+  description,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: siteName,
+    description,
+    images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: "Matecam home page preview" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/home.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -108,14 +108,14 @@ export default function Header() {
             <SheetTrigger
               render={
                 <Button
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
-                  className="lg:hidden"
+                  className="size-11 lg:hidden"
                   aria-label="Open menu"
                 />
               }
             >
-              <Menu />
+              <Menu className="size-7" />
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>

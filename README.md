@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Matecam website
 
-## Getting Started
+Marketing website for **Matecam**, a technology consulting firm. Built with
+[Next.js](https://nextjs.org) (App Router), React, TypeScript and Tailwind CSS,
+using [shadcn/ui](https://ui.shadcn.com) components on Base UI.
 
-First, run the development server:
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Home: hero, services, audiences, process, stats, case studies, testimonials, FAQ |
+| `/about` | Hero, founder's letter, mission, values, FAQ |
+| `/services` | Grid of all services |
+| `/services/[slug]` | One page per service: hero, customer logos, how teams use it, benefits, tools, customer stories, FAQ, CTA |
+| `/customers`, `/contact` | Starter pages, still to be filled in |
+
+The seven services are `web-design`, `web-applications`, `mobile-applications`,
+`desktop-applications`, `machine-learning-applications`,
+`machine-learning-and-data` and `cloud-infrastructure-and-automation`.
+
+## Getting started
+
+Requires Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `npm run build`, `npm start`, `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> This project uses a newer Next.js with breaking changes (see `AGENTS.md`).
+> The docs for the installed version are in `node_modules/next/dist/docs/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/                    routes (about, services, services/[slug], ...)
+  components/
+    home/                 home sections, shared Hero, FAQ and content data
+    services/             service page sections and the content in data.ts
+    ui/                   shadcn/ui primitives
+  lib/seo.ts              metadata + link-preview helper
+public/
+  images/                 Unsplash photos used across the site
+  logos/                  placeholder customer logos
+  og/                     link-preview images (one per page)
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Service pages:** all copy, images, benefits, FAQs and customer stories live
+  in `src/components/services/data.ts`. The service list itself is in
+  `src/components/home/content.ts`.
+- **About page:** the founder's name and letter, mission, values and FAQs are
+  at the top and in the body of `src/app/about/page.tsx`.
+- **Placeholders to replace before launch:** customer logos in `public/logos`
+  (real brand marks, not real customers), customer stories and names, and the
+  stats and case studies on the home page.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Photos are from [Unsplash](https://unsplash.com) and used under the
+[Unsplash License](https://unsplash.com/license).
 
-## Deploy on Vercel
+## Link previews (Open Graph)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each page declares its own title, description and preview image through
+`pageMetadata()` in `src/lib/seo.ts`. The images in `public/og/*.jpg` are
+1200×630 screenshots of each page's top section, so shared links in WhatsApp,
+Slack, LinkedIn and similar apps show the real design.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set `NEXT_PUBLIC_SITE_URL` (for example `https://matecam.com`) in production.
+  Preview tags need absolute URLs. On Vercel, the production domain is used
+  automatically when it is not set.
+- The images are static. After changing the top of a page, capture a new
+  1200×630 screenshot and replace its file in `public/og`.
+
+## Deployment and previews
+
+The site is deployed on [Vercel](https://vercel.com). The workflow in
+`.github/workflows/vercel-preview.yml` runs lint and a type check, then deploys
+a **preview** for every pull request and every push to a branch other than
+`main`. For pull requests, the preview URL is posted as a comment.
+
+### One-time setup
+
+1. Create a Vercel project for this repository (or run `npx vercel link`
+   locally). Linking writes `.vercel/project.json`, which contains your
+   `orgId` and `projectId`.
+2. Create a Vercel access token at <https://vercel.com/account/tokens>.
+3. In GitHub, go to **Settings > Secrets and variables > Actions** and add:
+   - `VERCEL_TOKEN`
+   - `VERCEL_ORG_ID`
+   - `VERCEL_PROJECT_ID`
+4. Optional: in Vercel, turn off the built-in Git integration deployments
+   (Project Settings > Git) if you only want the GitHub Actions previews, to
+   avoid duplicate deployments.
+
+Production deploys are not part of this workflow. Pushes to `main` are
+deployed by Vercel's own Git integration if it is enabled.

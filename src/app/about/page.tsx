@@ -4,13 +4,16 @@ import { Caveat } from "next/font/google";
 import { Compass, Handshake, Lightbulb, ShieldCheck } from "lucide-react";
 import { FaqSection } from "@/components/home/faq";
 import { IconBox, Section } from "@/components/home/section";
+import { pageMetadata } from "@/lib/seo";
 import { ServiceCta } from "@/components/services/sections";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Matecam is a technology consulting firm helping businesses, governments and innovators build what comes next.",
-};
+  path: "/about",
+  og: "about",
+});
 
 const signature = Caveat({ subsets: ["latin"], weight: "700" });
 

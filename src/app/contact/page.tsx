@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeading from "@/components/PageHeading";
 
-export const metadata: Metadata = { title: "Contact us" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact us",
+  description: "Book an appointment or get in touch with the Matecam team.",
+  path: "/contact",
+  og: "contact",
+});
 
 const field =
   "mt-1 w-full rounded-md border border-input bg-transparent px-3 py-2";

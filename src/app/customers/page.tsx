@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeading from "@/components/PageHeading";
 
-export const metadata: Metadata = { title: "Customers" };
+export const metadata: Metadata = pageMetadata({
+  title: "Customers",
+  description: "What customers say about working with Matecam.",
+  path: "/customers",
+  og: "customers",
+});
 
 const customers = [
   { name: "Customer One", quote: "A short testimonial about working with Matecam." },
