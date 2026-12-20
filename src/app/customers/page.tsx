@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import PageHeading from "@/components/PageHeading";
+
+export const metadata: Metadata = { title: "Customers" };
+
+const customers = [
+  { name: "Customer One", quote: "A short testimonial about working with Matecam." },
+  { name: "Customer Two", quote: "Another testimonial or a short case-study summary." },
+  { name: "Customer Three", quote: "Add real customer feedback here." },
+];
+
+export default function CustomersPage() {
+  return (
+    <div className="mx-auto w-full max-w-5xl px-6 py-12">
+      <PageHeading
+        title="Our customers"
+        intro="Showcase the clients you work with and what they say about you."
+      />
+      <div className="grid gap-6 sm:grid-cols-3">
+        {customers.map((c) => (
+          <figure
+            key={c.name}
+            className="rounded-lg border p-6"
+          >
+            <blockquote className="opacity-80">“{c.quote}”</blockquote>
+            <figcaption className="mt-4 font-semibold">{c.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
